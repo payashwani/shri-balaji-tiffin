@@ -324,65 +324,119 @@ export default function App() {
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
+        body { overflow-x: hidden; }
         .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
         .card-hover { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
         .card-hover:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
-        .btn-primary { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 16px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+        .btn-primary { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 16px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; white-space: nowrap; }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(22,163,74,0.4); }
-        .btn-outline { background: transparent; border: 2px solid #f97316; color: #f97316; padding: 13px 26px; border-radius: 50px; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.2s; }
+        .btn-outline { background: transparent; border: 2px solid #f97316; color: #f97316; padding: 13px 26px; border-radius: 50px; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
         .btn-outline:hover { background: #f97316; color: #fff; }
-        .section { padding: 72px 16px; max-width: 1100px; margin: 0 auto; }
         .tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-        .floating-wa { position: fixed; bottom: 24px; right: 24px; z-index: 1000; width: 58px; height: 58px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.5); cursor: pointer; transition: transform 0.2s; text-decoration: none; }
+        .floating-wa { position: fixed; bottom: 20px; right: 16px; z-index: 1000; width: 54px; height: 54px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.5); cursor: pointer; transition: transform 0.2s; text-decoration: none; }
         .floating-wa:hover { transform: scale(1.1); }
-        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1); }
-        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
         .glass { backdrop-filter: blur(12px); }
         input[type=range] { accent-color: #16a34a; width: 100%; }
-        select, input[type=number] { border: 1.5px solid #e0d8cc; border-radius: 12px; padding: 10px 14px; font-size: 15px; background: transparent; color: inherit; font-family: inherit; outline: none; }
+        select, input[type=number] { border: 1.5px solid #e0d8cc; border-radius: 12px; padding: 10px 14px; font-size: 15px; background: transparent; color: inherit; font-family: inherit; outline: none; width: 100%; }
         select:focus, input:focus { border-color: #16a34a; }
         @keyframes pulse-green { 0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,0.4)} 50%{box-shadow:0 0 0 10px rgba(22,163,74,0)} }
         @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
         .pulse { animation: pulse-green 2s infinite; }
         .float-anim { animation: float 3s ease-in-out infinite; }
+
+        /* ── DESKTOP NAV ── */
+        .desktop-nav { display: flex; }
+        .mobile-menu-btn { display: none; }
+        .mobile-menu-panel { display: none; }
+        .hero-circle { display: block; }
+
+        /* ── BOOKING GRID ── */
+        .booking-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* ── SCARCITY BANNER ── */
+        .scarcity-text { font-size: 14px; }
+
+        /* ── MOBILE BREAKPOINT ── */
+        @media (max-width: 768px) {
+          .desktop-nav { display: none !important; }
+          .mobile-menu-btn { display: flex !important; }
+          .hero-circle { display: none !important; }
+          .booking-2col { grid-template-columns: 1fr !important; }
+          .scarcity-text { font-size: 12px; }
+          .section-pad { padding: 48px 16px !important; }
+          .btn-primary, .btn-outline { font-size: 15px; padding: 13px 22px; }
+          .mobile-menu-panel.open {
+            display: flex !important;
+            flex-direction: column;
+            position: fixed;
+            top: 64px; left: 0; right: 0; bottom: 0;
+            z-index: 800;
+            padding: 32px 24px;
+            gap: 8px;
+          }
+          .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+        }
+
+        @media (max-width: 480px) {
+          .footer-grid { grid-template-columns: 1fr !important; }
+          .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
+          .plans-grid { grid-template-columns: 1fr !important; }
+        }
       `}</style>
 
       {/* NAV */}
-      <nav style={{ position: "sticky", top: 0, zIndex: 900, background: dark ? "rgba(15,17,23,0.95)" : "rgba(255,253,248,0.95)", backdropFilter: "blur(16px)", borderBottom: `1px solid ${border}`, padding: "0 20px" }}>
+      <nav style={{ position: "sticky", top: 0, zIndex: 900, background: dark ? "rgba(15,17,23,0.97)" : "rgba(255,253,248,0.97)", backdropFilter: "blur(16px)", borderBottom: `1px solid ${border}`, padding: "0 20px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
+          {/* Logo */}
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 28 }}>🍱</span>
+            <span style={{ fontSize: 26 }}>🍱</span>
             <div>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: 17, color: green, lineHeight: 1.1 }}>Shri Balaji</div>
-              <div style={{ fontSize: 10, color: orange, fontWeight: 700, letterSpacing: 1 }}>TIFFIN CENTER</div>
+              <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: 16, color: green, lineHeight: 1.1 }}>Shri Balaji</div>
+              <div style={{ fontSize: 9, color: orange, fontWeight: 700, letterSpacing: 1 }}>TIFFIN CENTER</div>
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <div style={{ display: "flex", gap: 24, fontSize: 14, fontWeight: 600 }} className="desktop-nav">
-              {Object.entries(t.nav).filter(([k]) => k !== "book").map(([k, v]) => (
-                <a key={k} href={`#${k}`} style={{ color: textMuted, textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={e=>e.target.style.color=green} onMouseLeave={e=>e.target.style.color=textMuted}>{v}</a>
-              ))}
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <button onClick={() => setLang(l => l === "en" ? "hi" : "en")} style={{ padding: "6px 14px", borderRadius: 20, border: `1.5px solid ${border}`, background: "transparent", cursor: "pointer", fontSize: 13, fontWeight: 700, color: text }}>
-                {lang === "en" ? "हिं" : "EN"}
-              </button>
-              <button onClick={() => setDark(d => !d)} style={{ padding: "6px 12px", borderRadius: 20, border: `1.5px solid ${border}`, background: "transparent", cursor: "pointer", fontSize: 16 }}>
-                {dark ? "☀️" : "🌙"}
-              </button>
-              <a href="#booking">
-                <button className="btn-primary" style={{ padding: "10px 20px", fontSize: 14 }}>{t.nav.book}</button>
-              </a>
-            </div>
+
+          {/* Desktop nav links */}
+          <div className="desktop-nav" style={{ gap: 24, fontSize: 14, fontWeight: 600 }}>
+            {Object.entries(t.nav).filter(([k]) => k !== "book").map(([k, v]) => (
+              <a key={k} href={`#${k}`} style={{ color: textMuted, textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={e=>e.target.style.color=green} onMouseLeave={e=>e.target.style.color=textMuted}>{v}</a>
+            ))}
           </div>
+
+          {/* Right actions */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <button onClick={() => setLang(l => l === "en" ? "hi" : "en")} style={{ padding: "6px 12px", borderRadius: 20, border: `1.5px solid ${border}`, background: "transparent", cursor: "pointer", fontSize: 12, fontWeight: 700, color: text }}>
+              {lang === "en" ? "हिं" : "EN"}
+            </button>
+            <button onClick={() => setDark(d => !d)} style={{ padding: "6px 10px", borderRadius: 20, border: `1.5px solid ${border}`, background: "transparent", cursor: "pointer", fontSize: 15 }}>
+              {dark ? "☀️" : "🌙"}
+            </button>
+            {/* Desktop Book button */}
+            <a href="#booking" className="desktop-nav">
+              <button className="btn-primary" style={{ padding: "9px 18px", fontSize: 13 }}>{t.nav.book}</button>
+            </a>
+            {/* Hamburger */}
+            <button className="mobile-menu-btn" onClick={() => setMobileMenu(m => !m)} style={{ border: `1.5px solid ${border}`, background: "transparent", borderRadius: 10, padding: "7px 10px", cursor: "pointer", fontSize: 20, color: text, lineHeight: 1 }}>
+              {mobileMenu ? "✕" : "☰"}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu panel */}
+        <div className={`mobile-menu-panel${mobileMenu ? " open" : ""}`} style={{ background: dark ? "rgba(15,17,23,0.98)" : "rgba(255,253,248,0.98)" }}>
+          {Object.entries(t.nav).filter(([k]) => k !== "book").map(([k, v]) => (
+            <a key={k} href={`#${k}`} onClick={() => setMobileMenu(false)} style={{ color: text, textDecoration: "none", fontSize: 20, fontWeight: 700, padding: "14px 0", borderBottom: `1px solid ${border}`, display: "block" }}>{v}</a>
+          ))}
+          <a href="#booking" onClick={() => setMobileMenu(false)} style={{ marginTop: 16 }}>
+            <button className="btn-primary" style={{ width: "100%", fontSize: 16, padding: "16px" }}>{t.nav.book}</button>
+          </a>
         </div>
       </nav>
 
       {/* SCARCITY BANNER */}
-      <div style={{ background: "linear-gradient(90deg, #16a34a, #22c55e, #f97316)", color: "#fff", textAlign: "center", padding: "10px 16px", fontSize: 14, fontWeight: 700, letterSpacing: 0.5 }}>
-        {t.hero.scarcity} &nbsp;|&nbsp; 🎁 Free Iced Coffee with every booking today!
+      <div style={{ background: "linear-gradient(90deg, #16a34a, #22c55e, #f97316)", color: "#fff", textAlign: "center", padding: "10px 16px", fontWeight: 700, letterSpacing: 0.3 }}>
+        <span className="scarcity-text">{t.hero.scarcity} &nbsp;|&nbsp; 🎁 Free Iced Coffee with every booking today!</span>
       </div>
 
       {/* HERO */}
@@ -393,38 +447,36 @@ export default function App() {
           ))}
           <div style={{ position: "absolute", inset: 0, background: dark ? "rgba(10,14,22,0.82)" : "linear-gradient(135deg, rgba(255,253,248,0.88) 0%, rgba(240,250,240,0.82) 100%)" }} />
         </div>
-        <div className="section" style={{ position: "relative", zIndex: 1, padding: "80px 16px" }}>
-          <div style={{ maxWidth: 640 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: dark ? "rgba(22,163,74,0.15)" : "rgba(22,163,74,0.1)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 30, padding: "8px 18px", marginBottom: 24 }}>
+        <div style={{ position: "relative", zIndex: 1, padding: "80px 20px 60px", maxWidth: 1100, margin: "0 auto", width: "100%" }}>
+          <div style={{ maxWidth: 580 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: dark ? "rgba(22,163,74,0.15)" : "rgba(22,163,74,0.1)", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 30, padding: "8px 18px", marginBottom: 20 }}>
               <span style={{ fontSize: 13, fontWeight: 700, color: green }}>{t.hero.badge}</span>
             </div>
-            <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(38px, 7vw, 68px)", fontWeight: 800, lineHeight: 1.1, marginBottom: 8 }}>
+            <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 8vw, 68px)", fontWeight: 800, lineHeight: 1.1, marginBottom: 16 }}>
               <span style={{ color: text }}>{t.hero.h1a}</span><br />
               <span style={{ background: "linear-gradient(135deg, #16a34a, #f97316)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{t.hero.h1b}</span>
             </h1>
-            <p style={{ fontSize: 18, color: textMuted, marginBottom: 32, lineHeight: 1.7, maxWidth: 520 }}>{t.hero.sub}</p>
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 40 }}>
+            <p style={{ fontSize: "clamp(15px, 3.5vw, 18px)", color: textMuted, marginBottom: 28, lineHeight: 1.7, maxWidth: 500 }}>{t.hero.sub}</p>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 32 }}>
               <a href="#booking"><button className="btn-primary pulse">{t.hero.cta1} →</button></a>
               <a href="#menu"><button className="btn-outline">{t.hero.cta2}</button></a>
             </div>
-            <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
-              {["🏆 500+ Happy Customers", "✅ 3+ Years", "🌿 100% Hygienic"].map(badge => (
-                <div key={badge} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 700, color: textMuted }}>
-                  {badge}
-                </div>
+            <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+              {["🏆 500+ Customers", "✅ 3+ Years", "🌿 100% Hygienic"].map(badge => (
+                <div key={badge} style={{ fontSize: "clamp(11px, 2.5vw, 13px)", fontWeight: 700, color: textMuted }}>{badge}</div>
               ))}
             </div>
           </div>
         </div>
-        {/* Floating food image */}
-        <div className="float-anim" style={{ position: "absolute", right: "5%", top: "50%", transform: "translateY(-50%)", width: "clamp(240px, 38vw, 420px)", height: "clamp(240px, 38vw, 420px)", borderRadius: "50%", overflow: "hidden", border: "6px solid rgba(255,255,255,0.4)", boxShadow: "0 20px 60px rgba(0,0,0,0.25)", display: window.innerWidth < 700 ? "none" : "block" }}>
+        {/* Floating food circle — hidden on mobile via CSS class */}
+        <div className="hero-circle float-anim" style={{ position: "absolute", right: "4%", top: "50%", transform: "translateY(-50%)", width: "clamp(200px, 34vw, 400px)", height: "clamp(200px, 34vw, 400px)", borderRadius: "50%", overflow: "hidden", border: "6px solid rgba(255,255,255,0.4)", boxShadow: "0 20px 60px rgba(0,0,0,0.25)" }}>
           <img src={heroImages[heroImg]} alt="Fresh food" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "opacity 1s" }} />
         </div>
       </section>
 
       {/* STATS */}
       <div style={{ background: "linear-gradient(135deg, #16a34a, #15803d)", padding: "40px 16px" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 24 }}>
+        <div className="stats-grid" style={{ maxWidth: 900, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 20 }}>
           {t.stats.map((s, i) => (
             <div key={i} style={{ textAlign: "center" }}>
               <div style={{ fontSize: 36, fontWeight: 900, color: "#fff" }}>
@@ -492,7 +544,7 @@ export default function App() {
       <section id="booking" style={{ padding: "72px 16px" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
           <SectionHeader title={t.booking.title} sub={t.booking.sub} text={text} textMuted={textMuted} />
-          <div style={{ background: cardBg, border: `1.5px solid ${border}`, borderRadius: 24, padding: "36px 32px", marginTop: 40, boxShadow: "0 12px 40px rgba(0,0,0,0.07)" }}>
+          <div style={{ background: cardBg, border: `1.5px solid ${border}`, borderRadius: 24, padding: "clamp(20px, 5vw, 36px) clamp(16px, 5vw, 32px)", marginTop: 40, boxShadow: "0 12px 40px rgba(0,0,0,0.07)" }}>
             {bookDone ? (
               <div style={{ textAlign: "center", padding: "40px 0" }}>
                 <div style={{ fontSize: 64, marginBottom: 16 }}>✅</div>
@@ -502,10 +554,10 @@ export default function App() {
               </div>
             ) : (
               <div style={{ display: "grid", gap: 24 }}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="booking-2col">
                   <div>
                     <label style={{ fontSize: 13, fontWeight: 700, color: textMuted, display: "block", marginBottom: 8 }}>Meal Type</label>
-                    <select value={booking.meal} onChange={e => setBooking({ ...booking, meal: e.target.value })} style={{ width: "100%", color: text }}>
+                    <select value={booking.meal} onChange={e => setBooking({ ...booking, meal: e.target.value })} style={{ color: text }}>
                       <option value="tiffin">Full Tiffin</option>
                       <option value="half">Half Tiffin</option>
                       <option value="roti">Roti Only</option>
@@ -514,7 +566,7 @@ export default function App() {
                   </div>
                   <div>
                     <label style={{ fontSize: 13, fontWeight: 700, color: textMuted, display: "block", marginBottom: 8 }}>Plan</label>
-                    <select value={booking.plan} onChange={e => setBooking({ ...booking, plan: e.target.value })} style={{ width: "100%", color: text }}>
+                    <select value={booking.plan} onChange={e => setBooking({ ...booking, plan: e.target.value })} style={{ color: text }}>
                       <option value="daily">Daily</option>
                       <option value="weekly">Weekly</option>
                       <option value="monthly">Monthly</option>
@@ -527,7 +579,7 @@ export default function App() {
                   <input type="range" min={2} max={12} value={booking.rotis} onChange={e => setBooking({ ...booking, rotis: +e.target.value })} style={{ width: "100%" }} />
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: textMuted }}><span>2</span><span>12</span></div>
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="booking-2col">
                   {[["salad", "🥗 Salad Bowl (+₹20)"], ["fruit", "🍎 Fruit Bowl (+₹30)"]].map(([key, label]) => (
                     <label key={key} style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 16px", border: `1.5px solid ${booking[key] ? green : border}`, borderRadius: 14, cursor: "pointer", background: booking[key] ? "rgba(22,163,74,0.07)" : "transparent", fontWeight: 600, fontSize: 14, transition: "all 0.2s" }}>
                       <input type="checkbox" checked={booking[key]} onChange={e => setBooking({ ...booking, [key]: e.target.checked })} style={{ accentColor: green, width: 16, height: 16 }} />
@@ -535,7 +587,7 @@ export default function App() {
                     </label>
                   ))}
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div className="booking-2col">
                   {[["delivery", "🛵 Home Delivery"], ["pickup", "🏪 Self Pickup"]].map(([val, label]) => (
                     <div key={val} onClick={() => setBooking({ ...booking, delivery: val })} style={{ padding: "14px 16px", border: `1.5px solid ${booking.delivery === val ? green : border}`, borderRadius: 14, cursor: "pointer", textAlign: "center", fontWeight: 700, fontSize: 14, background: booking.delivery === val ? "rgba(22,163,74,0.08)" : "transparent", color: booking.delivery === val ? green : text, transition: "all 0.2s" }}>
                       {label}
@@ -622,7 +674,7 @@ export default function App() {
       <section id="plans" style={{ padding: "72px 16px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <SectionHeader title={t.plans.title} sub={t.plans.sub} text={text} textMuted={textMuted} />
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 24, marginTop: 48 }}>
+          <div className="plans-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 24, marginTop: 48 }}>
             {t.plans.list.map((plan, i) => (
               <div key={i} className="card-hover" style={{ background: cardBg, border: plan.popular ? `2px solid ${green}` : `1.5px solid ${border}`, borderRadius: 24, padding: "28px 24px", position: "relative", boxShadow: plan.popular ? `0 12px 40px rgba(22,163,74,0.2)` : "none" }}>
                 {plan.popular && <div style={{ position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)", background: "linear-gradient(135deg,#16a34a,#22c55e)", color: "#fff", padding: "5px 18px", borderRadius: 20, fontSize: 12, fontWeight: 800, whiteSpace: "nowrap" }}>⭐ Most Popular</div>}
@@ -713,7 +765,7 @@ export default function App() {
       {/* FOOTER */}
       <footer style={{ background: dark ? "#070a0f" : "#0f2418", color: "rgba(255,255,255,0.85)", padding: "56px 24px 32px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 40, marginBottom: 48 }}>
+          <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 40, marginBottom: 48 }}>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
                 <span style={{ fontSize: 28 }}>🍱</span>
